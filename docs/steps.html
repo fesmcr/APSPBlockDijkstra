@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APSP Block Dijkstra step by step</title>
+<meta name="description" content="Dijkstra's algorithm over blocks on a small grid, one block at a time: the queue of blocks and the distances after every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-cells="5">APSP Block Dijkstra</a>
+  <nav>
+    <a href="./">Draw a plan</a>
+    <a href="tiles.html">Block database</a>
+    <a class="on" href="steps.html">Step by step</a>
+  </nav>
+  <span class="links">
+    <a href="https://www.researchgate.net/publication/413793281_Blocked_All-Pairs_Shortest_Paths_Dijkstra_for_Accelerating_Grid-based_Spatial_Analysis">Paper</a>
+    <a href="https://github.com/fesmcr/APSPBlockDijkstra">Code</a>
+  </span>
+</header>
+
+<main>
+  <section class="stage" id="stage">
+    <div>
+      <h1>Step by step</h1>
+      <p class="lead">The search moves over blocks, not over cells. Each step takes the nearest block from the queue and pushes distances over its borders into the eight blocks around it. The numbers are distances from the marked cell.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="What a click does">
+        <button id="modeSource" aria-pressed="true">Click sets the source</button>
+        <button id="modeWalls" aria-pressed="false">Click draws walls</button>
+      </div>
+      <span class="spacer"></span>
+      <button id="reset">Reset the plan</button>
+    </div>
+
+    <canvas id="board" class="board" aria-label="Grid of the example with the distances of the current step"></canvas>
+
+    <div class="player">
+      <button id="first" aria-label="First step">|◀</button>
+      <button id="prev" aria-label="Previous step">◀</button>
+      <button id="play">Play</button>
+      <button id="next" aria-label="Next step">▶</button>
+      <button id="last" aria-label="Last step">▶|</button>
+      <input type="range" id="slider" min="0" max="1" value="0" aria-label="Step">
+    </div>
+  </section>
+
+  <aside class="notes">
+    <section>
+      <h2>Step</h2>
+      <div class="step-number"><span id="stepNow"></span><small id="stepOf"></small></div>
+    </section>
+
+    <section>
+      <h2>What happens</h2>
+      <div class="story" id="story"></div>
+    </section>
+
+    <section>
+      <h2>Queue of blocks, the nearest first</h2>
+      <div class="queue" id="queue"></div>
+    </section>
+
+    <section>
+      <h2>How to read the picture</h2>
+      <div class="legend column">
+        <span><i class="box" style="border-width:3.5px"></i>the block expanded in this step</span>
+        <span><i class="box" style="border-style:dashed"></i>a block in the queue, with its place in it</span>
+        <span><i class="dot" style="width:8px;height:8px;margin:0 2.5px"></i>the distance of this cell became shorter in this step</span>
+        <span><i class="box" style="background:repeating-linear-gradient(45deg,rgba(14,28,36,.38) 0 1px,transparent 1px 4px)"></i>disconnected block: a wall splits its cells</span>
+        <span><i class="dot" style="background:#d64296"></i>the source</span>
+      </div>
+      <div class="ramp"></div>
+      <div class="ramp-ends"><span>near the source</span><span>far</span></div>
+      <p class="note">One run gives the distances from all free cells of the source block. Move over a cell to see its path so far. The arrow keys step back and forward.</p>
+    </section>
+  </aside>
+</main>
+
+<script type="module" src="js/steps.js"></script>
+</body>
+</html>

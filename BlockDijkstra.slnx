@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BlockDijkstra.Core/BlockDijkstra.Core.csproj" />
+    <Project Path="src/BlockDijkstra.Example/BlockDijkstra.Example.csproj" />
+    <Project Path="src/BlockDijkstra.TileGen/BlockDijkstra.TileGen.csproj" />
+  </Folder>
+</Solution>

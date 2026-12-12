@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APSP Block Dijkstra</title>
+<meta name="description" content="Draw walls on a grid and watch the blocked all-pairs shortest paths Dijkstra recompute distances, closeness and betweenness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-cells="5">APSP Block Dijkstra</a>
+  <nav>
+    <a class="on" href="./">Draw a plan</a>
+    <a href="tiles.html">Block database</a>
+    <a href="steps.html">Step by step</a>
+  </nav>
+  <span class="links">
+    <a href="https://www.researchgate.net/publication/413793281_Blocked_All-Pairs_Shortest_Paths_Dijkstra_for_Accelerating_Grid-based_Spatial_Analysis">Paper</a>
+    <a href="https://github.com/fesmcr/APSPBlockDijkstra">Code</a>
+  </span>
+</header>
+
+<main>
+  <section class="stage" id="stage">
+    <div>
+      <h1>Draw a plan</h1>
+      <p class="lead">Drag on the grid to draw walls; start on a wall to erase. Every block of 3×3 cells becomes one number, and the distances inside it are read from a database. All shortest paths are found again while you draw.</p>
+    </div>
+
+    <div class="toolbar">
+      <select id="preset" aria-label="Plan">
+        <option value="rooms">Rooms and a hall</option>
+        <option value="columns">Hall with columns</option>
+        <option value="maze">Maze</option>
+        <option value="empty">Empty room</option>
+      </select>
+      <select id="size" aria-label="Grid size">
+        <option value="36x24">36 × 24 cells</option>
+        <option value="48x30" selected>48 × 30 cells</option>
+        <option value="60x39">60 × 39 cells (slower)</option>
+      </select>
+      <label class="check"><input type="checkbox" id="showPaths" checked> Paths between A and B</label>
+      <span class="spacer"></span>
+      <button id="clear">Clear walls</button>
+    </div>
+
+    <canvas id="board" class="board" aria-label="Grid with walls; drag to draw"></canvas>
+
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <aside class="notes">
+    <section id="speedBox">
+      <h2>All shortest paths</h2>
+      <div class="times">
+        <span>Classical Dijkstra</span><span class="track"><i class="bar" id="barClassic"></i></span><span class="ms" id="msClassic">–</span>
+        <span>Block Dijkstra, 3×3</span><span class="track"><i class="bar blocked" id="barBlocked"></i></span><span class="ms" id="msBlocked">–</span>
+      </div>
+      <p class="big"><span id="speedup"></span><small id="speedNote">classical ÷ blocked time,<br>measured in this browser</small></p>
+      <p class="note" id="equal"></p>
+    </section>
+
+    <section>
+      <h2>Blocks of this plan</h2>
+      <ul class="facts">
+        <li><span>free cells</span><b id="factCells">–</b></li>
+        <li><span>blocks</span><b id="factTiles">–</b></li>
+        <li><span>different numbers</span><b id="factCodes">–</b></li>
+        <li><span>stored blocks used, of 102</span><b id="factCanonical">–</b></li>
+        <li><span>disconnected blocks</span><b id="factDisconnected">–</b></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Block under the pointer</h2>
+      <div class="inspect" id="inspect"><p class="note" style="margin:0">Move over the grid to look at a block.</p></div>
+    </section>
+
+    <section>
+      <h2 id="layerTitle">Layer</h2>
+      <p class="note" id="layerNote" style="margin:0"></p>
+      <div id="rampBox" hidden>
+        <div class="ramp"></div>
+        <div class="ramp-ends"><span>low</span><span>high</span></div>
+      </div>
+    </section>
+
+    <section id="pathBox">
+      <h2>Paths between A and B</h2>
+      <div class="legend paths">
+        <span tabindex="0" data-path="blocked"><i></i>blocked, A→B</span>
+        <span tabindex="0" data-path="blockedBack"><i style="border-top-style:dashed"></i>blocked, B→A</span>
+        <span tabindex="0" data-path="classic"><i style="border-top-color:#fff;outline:1px solid #0e1c24"></i>Classical Dijkstra, A→B</span>
+        <span tabindex="0" data-path="classicBack"><i style="border:0;height:3px;background:repeating-linear-gradient(90deg,#fff 0 5px,#0e1c24 5px 9px);outline:1px solid #0e1c24"></i>Classical Dijkstra, B→A</span>
+        <span tabindex="0" data-path="fw"><i style="border-top-color:#6a4bd6"></i>Floyd–Warshall, A→B</span>
+        <span tabindex="0" data-path="fwBack"><i style="border-top:3px dashed #6a4bd6"></i>Floyd–Warshall, B→A</span>
+        <span tabindex="0" data-path="anyAngle"><i style="border-top-color:#ff8a00"></i>any-angle, from cell to cell</span>
+        <span tabindex="0" data-path="blockAStar"><i style="border-top-color:#0f9d58"></i>Block A*, any-angle inside 3×3 blocks</span>
+        <span tabindex="0" data-path="range"><i class="box" style="background:rgba(72,196,204,.4)"></i>range of all shortest paths</span>
+      </div>
+      <p class="note" id="pathNote"></p>
+    </section>
+
+    <p class="foot">The block database and the search over blocks come from Block A* (Yap, Burch, Holte &amp; Schaeffer, 2011). The all-pairs version with closeness and betweenness tests: Fuchkina, E., Schneider, S., &amp; Bielik, M. (2022). Blocked All-Pairs Shortest Paths Dijkstra for Accelerating Grid-based Spatial Analysis. Proceedings of the 13th Space Syntax Symposium, Bergen.</p>
+  </aside>
+</main>
+
+<script type="module" src="js/lab.js"></script>
+</body>
+</html>

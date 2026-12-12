@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block database</title>
+<meta name="description" content="All 512 blocks of 3×3 cells, their rotations and mirror images, and the table of shortest distances stored for each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" data-cells="5">APSP Block Dijkstra</a>
+  <nav>
+    <a href="./">Draw a plan</a>
+    <a class="on" href="tiles.html">Block database</a>
+    <a href="steps.html">Step by step</a>
+  </nav>
+  <span class="links">
+    <a href="https://www.researchgate.net/publication/413793281_Blocked_All-Pairs_Shortest_Paths_Dijkstra_for_Accelerating_Grid-based_Spatial_Analysis">Paper</a>
+    <a href="https://github.com/fesmcr/APSPBlockDijkstra">Code</a>
+  </span>
+</header>
+
+<main>
+  <section class="stage">
+    <div>
+      <h1>Local distance database</h1>
+      <p class="lead">A block of 3×3 cells has 512 patterns of walls. Many are rotations or mirror images of each other, so only 102 need a table of distances. Click a block to see the blocks that share its table.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Which blocks to show">
+        <button id="showAll" aria-pressed="true">All 512 blocks</button>
+        <button id="showCanonical" aria-pressed="false">102 stored blocks</button>
+      </div>
+      <p class="hint" id="galleryNote"></p>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <aside class="notes">
+    <section>
+      <h2>Selected block</h2>
+      <div class="tile-big">
+        <canvas id="big" aria-label="The selected block; move over a free cell to see the paths from it"></canvas>
+        <div>
+          <span id="tileTitle"></span>
+          <p id="tileFacts"></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rotations and mirror images</h2>
+      <div class="orbit-row" id="orbit"></div>
+      <p class="note" id="orbitNote"></p>
+    </section>
+
+    <section>
+      <h2>Shortest distances inside the block</h2>
+      <table class="dist-table" id="dist"></table>
+      <div class="ramp"></div>
+      <div class="ramp-ends"><span>0</span><span>2.83, two diagonal steps</span></div>
+      <p class="note" id="distNote"></p>
+    </section>
+  </aside>
+</main>
+
+<script type="module" src="js/tiles.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>BlockDijkstra</RootNamespace>
+    <AssemblyName>BlockDijkstra.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OptimizedPriorityQueue" Version="5.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Tiles\Resources\tiles_3x3" LogicalName="BlockDijkstra.Tiles.tiles_3x3" />
+    <EmbeddedResource Include="Tiles\Resources\tiles_mod_3x3" LogicalName="BlockDijkstra.Tiles.tiles_mod_3x3" />
+    <EmbeddedResource Include="Tiles\Resources\tiles_reduced_3x3" LogicalName="BlockDijkstra.Tiles.tiles_reduced_3x3" />
+    <EmbeddedResource Include="Tiles\Resources\tiles_dist_3x3" LogicalName="BlockDijkstra.Tiles.tiles_dist_3x3" />
+    <EmbeddedResource Include="Tiles\Resources\tiles_next_3x3" LogicalName="BlockDijkstra.Tiles.tiles_next_3x3" />
+  </ItemGroup>
+
+</Project>

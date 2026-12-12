@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "To cite this work, cite the paper below."
+title: "APSP Block Dijkstra"
+type: software
+authors:
+  - family-names: "Fuchkina"
+    given-names: "Ekaterina"
+license: MIT
+repository-code: "https://github.com/fesmcr/APSPBlockDijkstra"
+url: "https://fesmcr.github.io/APSPBlockDijkstra/"
+abstract: >-
+  All-pairs shortest paths on an 8-neighbour grid, computed block by block: the distances inside
+  every possible block of cells are precomputed in a local distance database, and Dijkstra's
+  algorithm moves over blocks instead of single cells. With closeness and betweenness centralities.
+  The search over blocks follows Block A* (Yap, Burch, Holte and Schaeffer 2011).
+keywords:
+  - all-pairs shortest paths
+  - Dijkstra
+  - grid
+  - local distance database
+  - betweenness centrality
+  - closeness centrality
+  - space syntax
+preferred-citation:
+  type: conference-paper
+  title: "Blocked All-Pairs Shortest Paths Dijkstra for Accelerating Grid-based Spatial Analysis"
+  authors:
+    - family-names: "Fuchkina"
+      given-names: "Ekaterina"
+    - family-names: "Schneider"
+      given-names: "Sven"
+    - family-names: "Bielik"
+      given-names: "Martin"
+  collection-title: "Proceedings of the 13th Space Syntax Symposium"
+  conference:
+    name: "13th Space Syntax Symposium"
+    city: "Bergen"
+    country: "NO"
+  year: 2022
